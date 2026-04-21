@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public profile for a user",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "email", "createdAt"]
+    },
+    "Analysis": {
+      "title": "Malware Analysis",
+      "description": "Result of a malware analysis run",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "filename": { "type": "string" },
+        "hash": { "type": "string" },
+        "riskScore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["clean", "suspicious", "malicious", "critical"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "behaviors": { "type": "array", "items": { "type": "string" } },
+        "iocs": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "type": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          } 
+        },
+        "executionTimeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "time": { "type": "string" },
+              "event": { "type": "string" },
+              "status": { "type": "string", "enum": ["info", "warn", "error"] }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "filename", "hash", "riskScore", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Store user profile information."
+    },
+    "analyses/{analysisId}": {
+      "schema": "Analysis",
+      "description": "Store analysis results for all users. Securely filtered by userId."
+    }
+  }
+}
